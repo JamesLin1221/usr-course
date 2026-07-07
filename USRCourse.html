@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>USR 實踐課程平台｜把健康專業，帶進地方日常</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#22302B;
+  --ink-soft:#5C6B63;
+  --paper:#FDFCF9;
+  --moss:#2D5A47;
+  --moss-deep:#1E4030;
+  --moss-mist:#EAF1EC;
+  --clay:#8C5A2E;
+  --clay-mist:#F4EBDF;
+  --line:#DCE3DD;
+  --radius:14px;
+  --serif:'Noto Serif TC',serif;
+  --sans:'Noto Sans TC',sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);color:var(--ink);background:var(--paper);line-height:1.75;font-size:16px}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.nav{position:sticky;top:0;z-index:50;background:rgba(253,252,249,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:17px}
+.brand-mark{width:34px;height:34px;border-radius:10px;background:var(--moss);color:#fff;display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:15px}
+.nav-links{display:flex;gap:24px;font-size:14.5px;color:var(--ink-soft)}
+.nav-links a{padding:4px 0;border-bottom:2px solid transparent;transition:.2s}
+.nav-links a:hover{color:var(--moss);border-color:var(--moss)}
+.nav-toggle{display:none;background:none;border:none;font-size:24px;color:var(--ink);cursor:pointer}
+.hero{position:relative;overflow:hidden;background:var(--moss-deep);color:#F2F6F1}
+.hero svg.contour{position:absolute;inset:0;width:100%;height:100%;opacity:.16}
+.hero-inner{position:relative;padding:92px 0 84px;display:grid;grid-template-columns:1fr auto;gap:40px;align-items:end}
+.hero .eyebrow{letter-spacing:.35em;font-size:13px;color:#A9C3B2;margin-bottom:18px}
+.hero h1{font-family:var(--serif);font-weight:700;font-size:clamp(34px,5.2vw,54px);line-height:1.35;margin-bottom:18px}
+.hero p.lede{font-size:17px;color:#C7D6CB;max-width:34em;margin-bottom:30px}
+.hero-actions{display:flex;gap:14px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 26px;border-radius:999px;font-size:15px;font-weight:500;border:1.5px solid transparent;cursor:pointer;transition:.2s}
+.btn-solid{background:#F2F6F1;color:var(--moss-deep)}
+.btn-solid:hover{background:#fff;transform:translateY(-1px)}
+.btn-ghost{border-color:#7BA089;color:#E4EEE6}
+.btn-ghost:hover{background:rgba(255,255,255,.08)}
+.hero-stats{display:flex;flex-direction:column;gap:20px;border-left:1px solid rgba(255,255,255,.25);padding-left:32px}
+.hero-stats .num{font-family:var(--serif);font-size:34px;font-weight:700;line-height:1}
+.hero-stats .lbl{font-size:13px;color:#A9C3B2;margin-top:4px}
+.section{padding:84px 0;position:relative}
+.section+.section{border-top:1px solid var(--line)}
+.sec-head{display:flex;align-items:flex-start;gap:22px;margin-bottom:40px}
+.sec-tag{writing-mode:vertical-rl;letter-spacing:.4em;font-size:12.5px;color:var(--clay);border-left:2px solid var(--clay);padding-left:10px;height:fit-content;padding-top:2px;padding-bottom:8px}
+.sec-title h2{font-family:var(--serif);font-size:clamp(26px,3.4vw,34px);font-weight:700;line-height:1.35}
+.sec-title p{color:var(--ink-soft);margin-top:8px;max-width:40em;font-size:15.5px}
+.about-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.about-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:28px 26px}
+.about-card .k{font-family:var(--serif);font-size:19px;font-weight:700;color:var(--moss);margin-bottom:10px}
+.about-card p{font-size:14.5px;color:var(--ink-soft)}
+.sem-tabs{display:flex;gap:10px;margin-bottom:18px;flex-wrap:wrap}
+.sem-tab{padding:10px 22px;border-radius:999px;border:1.5px solid var(--line);background:#fff;font-size:15px;font-family:var(--sans);cursor:pointer;color:var(--ink-soft);transition:.2s;display:flex;align-items:center;gap:8px}
+.sem-tab .dot{width:8px;height:8px;border-radius:50%;background:var(--line)}
+.sem-tab:hover{border-color:var(--moss)}
+.sem-tab.active{background:var(--moss);border-color:var(--moss);color:#fff}
+.sem-tab.active .dot{background:#9FD3B4}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.f-chip{font-size:13px;padding:5px 14px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink-soft);cursor:pointer;font-family:var(--sans);transition:.2s}
+.f-chip:hover{border-color:var(--moss);color:var(--moss)}
+.f-chip.on{background:var(--moss-mist);border-color:var(--moss);color:var(--moss);font-weight:500}
+.sem-note{font-size:13.5px;color:var(--ink-soft);margin-bottom:24px}
+.sem-note strong{color:var(--moss)}
+.sem-panel{display:none;animation:fadeUp .35s ease}
+.sem-panel.show{display:block}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.course-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.course{background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;transition:.25s}
+.course.hide{display:none}
+.course:hover{transform:translateY(-4px);box-shadow:0 12px 28px rgba(34,48,43,.09);border-color:#C6D4C9}
+.course-cover{height:56px;display:flex;align-items:center;justify-content:space-between;padding:0 20px;font-family:var(--serif);font-size:13.5px;letter-spacing:.15em}
+.course-cover .req{font-family:var(--sans);font-size:11.5px;letter-spacing:0;padding:2px 10px;border-radius:999px;background:rgba(255,255,255,.6)}
+.cv-green{background:var(--moss-mist);color:#1E5B43}
+.cv-clay{background:var(--clay-mist);color:#7A4A20}
+.cv-plum{background:#EFEAF4;color:#5E4B78}
+.cv-blue{background:#E7EFF4;color:#2F5D75}
+.cv-teal{background:#E4F2F0;color:#1F5F58}
+.cv-gold{background:#F6F0DE;color:#7A6420}
+.course-body{padding:18px 20px 20px;display:flex;flex-direction:column;gap:9px;flex:1}
+.tags{display:flex;gap:7px;flex-wrap:wrap}
+.tag{font-size:12px;padding:3px 11px;border-radius:999px;font-weight:500}
+.tag-issue{background:var(--moss-mist);color:var(--moss)}
+.tag-time{background:#F3F2ED;color:var(--ink-soft)}
+.tag-note{background:#FBF3E4;color:#8A6A1F}
+.course h3{font-family:var(--serif);font-size:18.5px;font-weight:700;line-height:1.45}
+.course .meta{font-size:13px;color:var(--ink-soft);line-height:1.85}
+.course .meta b{color:var(--ink);font-weight:500}
+.course .desc{font-size:13.5px;color:var(--ink-soft);flex:1}
+.course-foot{display:flex;justify-content:space-between;align-items:center;gap:8px;border-top:1px dashed var(--line);padding-top:12px;font-size:12.5px;flex-wrap:wrap}
+.field-note{color:var(--moss);font-weight:500;display:inline-flex;align-items:flex-start;gap:5px;line-height:1.6}
+.sdg{color:var(--ink-soft);white-space:nowrap}
+.syllabus{display:inline-flex;align-items:center;gap:6px;margin-top:2px;font-size:13px;font-weight:500;color:var(--moss);border:1px solid var(--moss);border-radius:999px;padding:5px 16px;transition:.2s}
+.syllabus:hover{background:var(--moss);color:#fff}
+.field-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.field-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:26px;transition:.25s}
+.field-card:hover{transform:translateY(-4px);box-shadow:0 12px 28px rgba(34,48,43,.09)}
+.field-card .pin{width:38px;height:38px;border-radius:11px;background:var(--moss-mist);color:var(--moss);display:flex;align-items:center;justify-content:center;margin-bottom:16px;font-size:18px}
+.field-card h3{font-family:var(--serif);font-size:19px;font-weight:700;margin-bottom:4px}
+.field-card .loc{font-size:13px;color:var(--ink-soft);margin-bottom:10px}
+.field-card p{font-size:13.5px;color:var(--ink-soft);margin-bottom:14px}
+.field-card .count{font-size:13px;color:var(--moss);font-weight:500}
+.story-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:20px}
+.story-main{background:var(--moss);color:#EFF5F0;border-radius:var(--radius);padding:38px 36px;display:flex;flex-direction:column;justify-content:flex-end;min-height:280px}
+.story-main .q{font-family:var(--serif);font-size:clamp(20px,2.6vw,25px);font-weight:700;line-height:1.7;margin-bottom:14px}
+.story-main .by{font-size:13.5px;color:#B7CDBE}
+.story-side{display:flex;flex-direction:column;gap:20px}
+.story-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:22px 24px;flex:1}
+.story-card h3{font-family:var(--serif);font-size:16.5px;font-weight:700;margin-bottom:6px}
+.story-card p{font-size:13.5px;color:var(--ink-soft)}
+footer{background:var(--moss-deep);color:#C7D6CB;padding:56px 0 36px;margin-top:40px}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:36px;margin-bottom:36px}
+.foot-grid h4{color:#fff;font-size:15px;margin-bottom:14px;font-weight:700}
+.foot-grid p,.foot-grid a{font-size:14px;line-height:2}
+.foot-grid a{display:block}
+.foot-grid a:hover{color:#fff}
+.foot-base{border-top:1px solid rgba(255,255,255,.18);padding-top:22px;font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;color:#93AC9C}
+@media (max-width:920px){
+  .about-grid,.course-grid,.field-grid{grid-template-columns:repeat(2,1fr)}
+  .hero-inner{grid-template-columns:1fr}
+  .hero-stats{flex-direction:row;border-left:none;padding-left:0;border-top:1px solid rgba(255,255,255,.25);padding-top:24px;gap:36px;flex-wrap:wrap}
+  .story-grid{grid-template-columns:1fr}
+  .foot-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:640px){
+  .about-grid,.course-grid,.field-grid{grid-template-columns:1fr}
+  .nav-links{display:none;position:absolute;top:64px;left:0;right:0;background:var(--paper);flex-direction:column;gap:0;border-bottom:1px solid var(--line);padding:8px 24px 16px}
+  .nav-links.open{display:flex}
+  .nav-links a{padding:10px 0}
+  .nav-toggle{display:block}
+  .sec-head{flex-direction:column;gap:12px}
+  .sec-tag{writing-mode:horizontal-tb;border-left:none;border-bottom:2px solid var(--clay);padding:0 0 6px}
+  .foot-grid{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+<nav class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="#top">
+      <span class="brand-mark">實</span>
+      USR 實踐課程平台
+    </a>
+    <button class="nav-toggle" aria-label="開啟選單" onclick="document.getElementById('navLinks').classList.toggle('open')">☰</button>
+    <div class="nav-links" id="navLinks">
+      <a href="#about">認識 USR</a>
+      <a href="#courses">學期課程</a>
+      <a href="#fields">實踐場域</a>
+      <a href="#stories">場域行動</a>
+      <a href="#contact">聯絡我們</a>
+    </div>
+  </div>
+</nav>
+<header class="hero" id="top">
+  <svg class="contour" viewBox="0 0 1200 500" preserveAspectRatio="none" aria-hidden="true">
+    <g fill="none" stroke="#BFD8C6" stroke-width="1.5">
+      <path d="M-50,420 C200,360 350,470 600,400 S1000,300 1250,380"/>
+      <path d="M-50,360 C220,300 380,410 620,340 S1010,240 1250,320"/>
+      <path d="M-50,300 C240,240 400,350 640,280 S1020,180 1250,260"/>
+      <path d="M-50,240 C260,180 420,290 660,220 S1030,120 1250,200"/>
+      <path d="M-50,180 C280,120 440,230 680,160 S1040,60 1250,140"/>
+      <path d="M-50,120 C300,60 460,170 700,100 S1050,0 1250,80"/>
+    </g>
+  </svg>
+  <div class="wrap hero-inner">
+    <div>
+      <p class="eyebrow">UNIVERSITY SOCIAL RESPONSIBILITY</p>
+      <h1>把健康專業，<br>帶進地方日常</h1>
+      <p class="lede">從台北街區的獨居長者，到桃園復興部落、新竹尖石、澎湖七美與花蓮光復——USR 實踐課程帶你走進真實場域，用你的專業回應地方的健康需求。</p>
+      <div class="hero-actions">
+        <a class="btn btn-solid" href="#courses">探索 115-1 新學期課程</a>
+        <a class="btn btn-ghost" href="#fields">認識實踐場域</a>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div><div class="num">5</div><div class="lbl">115-1 開設課程</div></div>
+      <div><div class="num">15</div><div class="lbl">114-2 開設課程</div></div>
+      <div><div class="num">6</div><div class="lbl">場域足跡遍及縣市</div></div>
+    </div>
+  </div>
+</header>
+<section class="section" id="about">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-tag">認識計畫</div>
+      <div class="sec-title">
+        <h2>什麼是 USR 實踐課程？</h2>
+        <p>大學社會責任（USR）課程結合健康專業與在地實踐。你將和教師、社區與部落夥伴協作，走入場域，把課堂所學化為回應真實需求的行動。</p>
+      </div>
+    </div>
+    <div class="about-grid">
+      <div class="about-card">
+        <div class="k">走進真實場域</div>
+        <p>課程與社區據點、老人服務中心、教會、部落與離島鄉鎮長期合作——你的學習就發生在地方的日常裡。</p>
+      </div>
+      <div class="about-card">
+        <div class="k">健康專業實踐</div>
+        <p>口腔照護、高齡服務、營養衛教、智慧健康科技——把醫學大學的專業能量，轉化為社區可用的服務與方案。</p>
+      </div>
+      <div class="about-card">
+        <div class="k">呼應永續目標</div>
+        <p>每門課程對應聯合國永續發展目標（SDGs），從健康福祉、教育品質到永續城鄉，讓行動連上更大的圖景。</p>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="section" id="courses">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-tag">學期課程</div>
+      <div class="sec-title">
+        <h2>每學期開設課程</h2>
+        <p>切換學期查看課程，並可依議題篩選。115-1 新學期課程均附完整課程大綱重點。</p>
+      </div>
+    </div>
+    <div class="sem-tabs" role="tablist" aria-label="學期切換">
+      <button class="sem-tab active" id="tab-1151" role="tab" aria-selected="true" aria-controls="panel-1151" onclick="switchSem('1151')">
+        <span class="dot"></span>115-1 新學期
+      </button>
+      <button class="sem-tab" id="tab-1142" role="tab" aria-selected="false" aria-controls="panel-1142" onclick="switchSem('1142')">
+        <span class="dot"></span>114-2 上學期
+      </button>
+    </div>
+    <div class="sem-panel show" id="panel-1151" role="tabpanel" aria-labelledby="tab-1151">
+      <div class="filters" data-panel="panel-1151">
+        <button class="f-chip on" data-f="all">全部</button>
+        <button class="f-chip" data-f="高齡與長照">高齡與長照</button>
+        <button class="f-chip" data-f="兒少與教育">兒少與教育</button>
+        <button class="f-chip" data-f="口腔健康">口腔健康</button>
+        <button class="f-chip" data-f="社會創新與服務">社會創新與服務</button>
+      </div>
+      <p class="sem-note">115-1 學期共開設 <strong>5 門</strong>課程</p>
+      <div class="course-grid">
+        <article class="course" data-issue="社會創新與服務">
+          <div class="course-cover cv-teal"><span>雙北・社區據點</span><span class="req">必修</span></div>
+          <div class="course-body">
+            <div class="tags"><span class="tag tag-issue">社會創新與服務</span><span class="tag tag-time">週四・1 學分・1 年級</span></div>
+            <h3>基礎服務學習</h3>
+            <p class="meta"><b>王經富 老師</b>｜生物醫學工程學系</p>
+            <p class="desc">結合穿戴式感測與數位健康工具，走進健康服務中心、社會住宅、日照中心與社區關懷據點，為長者與幼兒設計並實際執行智慧健康服務。</p>
+            <div class="course-foot">
+              <span class="field-note">📍 雙北健康服務中心、社會住宅、日照中心、社區關懷據點</span>
+              <span class="sdg">SDG 3・4・11</span>
+            </div>
+            <a class="syllabus" href="https://drive.google.com/file/d/1ppXlYu7wFOpB51YSuw0Sui04UKJaS8nZ/view?usp=sharing" target="_blank" rel="noopener">📄 查看課程大綱</a>
+          </div>
+        </article>
+        <article class="course" data-issue="高齡與長照">
+          <div class="course-cover cv-green"><span>台北・大安區</span><span class="req">必修</span></div>
+          <div class="course-body">
+            <div class="tags"><span class="tag tag-issue">高齡與長照</span><span class="tag tag-time">週四 2 節・0.5 學分・2 年級</span></div>
+            <h3>高齡健康服務</h3>
+            <p class="meta"><b>邱惠鈴、李淑君 老師</b>｜高齡健康暨長期照護學系</p>
+            <p class="desc">與大安老人服務中心合作，學生分組定期訪視獨居長者，透過長時間的接觸、關懷與反思，培養公共服務精神與同理心。</p>
+            <div class="course-foot">
+              <span class="field-note">📍 大安區獨居長者訪視</span>
+              <span class="sdg">SDG 3</span>
+            </div>
+            <a class="syllabus" href="https://drive.google.com/file/d/1jA7SWQg-WYXYN6fvKiZhuqcxxH4W66pQ/view?usp=sharing" target="_blank" rel="noopener">📄 查看課程大綱</a>
+          </div>
+        </article>
+        <article class="course" data-issue="兒少與教育">
+          <div class="course-cover cv-plum"><span>雙北・桃園復興</span><span class="req">選修</span></div>
+          <div class="course-body">
+            <div class="tags"><span class="tag tag-issue">兒少與教育</span><span class="tag tag-time">週四・2 學分・限 30 人</span></div>
+            <h3>聽孩子的微聲</h3>
+            <p class="meta"><b>陳玫潔 老師</b>｜一般通識組</p>
+            <p class="desc">關注弱勢與高風險家庭兒童的健康與福祉，運用設計思考五步驟，實地走訪合作機構，為孩子的健康促進提出創意方案並實作測試。</p>
+            <div class="course-foot">
+              <span class="field-note">📍 信望愛教會、桃園羅浮復興原家中心</span>
+              <span class="sdg">SDG 3・4・10</span>
+            </div>
+            <a class="syllabus" href="https://drive.google.com/file/d/1fFubixjfJFxWCuUamnt3qA4eS1UbywQa/view?usp=sharing" target="_blank" rel="noopener">📄 查看課程大綱</a>
+          </div>
+        </article>
+        <article class="course" data-issue="社會創新與服務">
+          <div class="course-cover cv-gold"><span>花蓮・光復磯崎</span><span class="req">選修</span></div>
+          <div class="course-body">
+            <div class="tags"><span class="tag tag-issue">社會創新與服務</span><span class="tag tag-time">週五 8-9 節・2 學分・限 20 人</span><span class="tag tag-note">兩天一夜移地教學</span></div>
+            <h3>社會企業實務</h3>
+            <p class="meta"><b>蔡文宜 老師</b>｜跨領域學院學士班</p>
+            <p class="desc">走進震災與堰塞湖災害後的花蓮光復與磯崎部落，結合「社區處方箋」與社會企業模式，和部落共創災後心理療癒、文化保存與永續生計方案。</p>
+            <div class="course-foot">
+              <span class="field-note">📍 花蓮光復、磯崎（含移地課程）</span>
+              <span class="sdg">SDG 3・11・17</span>
+            </div>
+            <a class="syllabus" href="https://drive.google.com/file/d/1GZkMorT8T9t7tHrN7ajvoHk8LU_ikIwL/view?usp=sharing" target="_blank" rel="noopener">📄 查看課程大綱</a>
+          </div>
+        </article>
+        <article class="course" data-issue="口腔健康">
+          <div class="course-cover cv-blue"><span>社區・口腔照護</span><span class="req">選修</span></div>
+          <div class="course-body">
+            <div class="tags"><span class="tag tag-issue">口腔健康</span><span class="tag tag-time">週五・1 學分・3 年級</span></div>
+            <h3>口腔照護社會實踐</h3>
+            <p class="meta"><b>范芳瑜 老師</b>｜口腔醫學院學士班共同整合課程</p>
+            <p class="desc">前往社區場域與實際案例接觸，了解口腔健康在公共衛生與社區服務的需求與挑戰，進行社區口腔健康評估、衛教教案設計與場域實踐。</p>
+            <div class="course-foot">
+              <span class="field-note">📍 社區口腔健康促進場域</span>
+              <span class="sdg">SDG 3</span>
+            </div>
+            <a class="syllabus" href="https://drive.google.com/file/d/1y2_iJrKxg8zUY7uQzcBnzRLOOZfSX89t/view?usp=sharing" target="_blank" rel="noopener">📄 查看課程大綱</a>
+          </div>
+        </article>
+      </div>
+    </div>
+    <div class="sem-panel" id="panel-1142" role="tabpanel" aria-labelledby="tab-1142">
+      <div class="filters" data-panel="panel-1142">
+        <button class="f-chip on" data-f="all">全部</button>
+        <button class="f-chip" data-f="高齡與長照">高齡與長照</button>
+        <button class="f-chip" data-f="兒少與教育">兒少與教育</button>
+        <button class="f-chip" data-f="原鄉與偏鄉">原鄉與偏鄉</button>
+        <button class="f-chip" data-f="口腔健康">口腔健康</button>
+        <button class="f-chip" data-f="公衛與營養">公衛與營養</button>
+        <button class="f-chip" data-f="社會創新與服務">社會創新與服務</button>
+      </div>
+      <p class="sem-note">114-2 學期共開設 <strong>15 門</strong>課程（已結束）</p>
+      <div class="course-grid">
+        <article class="course" data-issue="公衛與營養">
+          <div class="course-cover cv-teal"><span>公共衛生</span><span class="req">4 年級</span></div>
+          <div class="course-body">
+            <div class="tags"><span class="tag tag-issue">公衛與營養</span><span class="tag tag-time">週一 7-8 節・2 學分</span></div>
+            <h3>公共衛生實務</h3>
+            <p class="meta"><b>趙馨、白其卉、徐慧娟 老師</b>｜公共衛生學系</p>
+            <p class="desc">整合四年公衛專業訓練，於實務場域演練健康議題的評估、規劃與介入。</p>
+            <div class="course-foot"><span class="field-note">📍 社區公共衛生實務場域</span></div>
+          </div>
+        </article>
+        <article class="course" data-issue="高齡與長照">
+          <div class="course-cover cv-green"><span>台北・長照機構</span><span class="req">3 年級</span></div>
+          <div class="course-body">
+            <div class="tags"><span class="tag tag-issue">高齡與長照</span><span class="tag tag-time">週一 3-4 節・2 學分</span></div>
+            <h3>長期呼吸照護學</h3>
+            <p class="meta"><b>何淑娟 老師</b>｜呼吸治療學系</p>
+            <p class="desc">深入社區式長照機構，學習長期呼吸照護的評估與介入，陪伴機構長者。</p>
+            <div class="course-foot"><span class="field-note">📍 西松社區式長照機構、弘道老人基金會、采苑藝術文教基金會、安歆松江社區長照機構</span></div>
+          </div>
+        </article>
+        <article class="course" data-issue="高齡與長照">
+          <div class="course-cover cv-green"><span>台北・信義區</span><span class="req">2 年級</span></div>
+          <div class="course-body">
+            <div class="tags"><span class="tag tag-issue">高齡與長照</span><span class="tag tag-time">週一 7-8 節・0.5 學分</span></div>
+            <h3>高齡健康服務（二年級）</h3>
+            <p class="meta"><b>邱惠鈴、林立峯 老師</b>｜高齡健康暨長期照護學系</p>
+            <p class="desc">分組訪視信義區獨居長者，貼近社區議題並直接回應在地照顧需求。</p>
+            <div class="course-foot"><span class="field-note">📍 信義區獨居長者關懷訪視</span></div>
+          </div>
+        </article>
+        <article class="course" data-issue="高齡與長照">
+          <div class="course-cover cv-green"><span>台北・信義區</span><span class="req">3 年級</span></div>
+          <div class="course-body">
+            <div class="tags"><span class="tag tag-issue">高齡與長照</span><span class="tag tag-time">週一 7-8 節・0.5 學分</span></div>
+            <h3>高齡健康服務（三年級）</h3>
+            <p class="meta"><b>林立峯、邱惠鈴 老師</b>｜高齡健康暨長期照護學系</p>
+            <p class="desc">延續二年級服務經驗，深化獨居長者關懷訪視與健康服務行動。</p>
+            <div class="course-foot"><span class="field-note">📍 信義區獨居長者關懷訪視</span></div>
+          </div>
+        </article>
+        <article class="course" data-issue="口腔健康">
+          <div class="course-cover cv-blue"><span>台北・機構與國小</span><span class="req">3 年級</span></div>
+          <div class="course-body">
+            <div class="tags"><span class="tag tag-issue">口腔健康</span><span class="tag tag-time">週三 3-4 節・2 學分</span></div>
+            <h3>社區牙醫學</h3>
+            <p class="meta"><b>楊奕婕 老師</b>｜口腔衛生學系</p>
+            <p class="desc">走入國小與安養護機構推動口腔衛教與照護服務，實踐社區牙醫學精神。</p>
+            <div class="course-foot"><span class="field-note">📍 光華國小、至善老人安養護中心、創世基金會文山分院、橫溪護理之家、永福之家</span></div>
+          </div>
+        </article>
+        <article class="course" data-issue="兒少與教育">
+          <div class="course-cover cv-plum"><span>雙北・桃園復興</span><span class="req">1 年級</span></div>
+          <div class="course-body">
+            <div class="tags"><span class="tag tag-issue">兒少與教育</span><span class="tag tag-time">2 學分</span></div>
+            <h3>聽孩子的微聲</h3>
+            <p class="meta"><b>陳玫潔 老師</b>｜一般通識組</p>
+            <p class="desc">以設計思考關注弱勢兒童福祉，走訪合作機構提出兒童健康促進方案。</p>
+            <div class="course-foot"><span class="field-note">📍 信望愛教會、桃園羅浮復興原家中心</span></div>
+          </div>
+        </article>
+        <article class="course" data-issue="原鄉與偏鄉">
+          <div class="course-cover cv-clay"><span>桃園・復興區</span><span class="req">1 年級</span></div>
+          <div class="course-body">
+            <div class="tags"><span class="tag tag-issue">原鄉與偏鄉</span><span class="tag tag-time">1 學分</span></div>
+            <h3>原鄉體驗與在地生態保育工作坊</h3>
+            <p class="meta"><b>施聖文 老師</b>｜一般通識組</p>
+            <p class="desc">進入桃園復興區部落，體驗原鄉文化並參與在地生態保育行動。</p>
+            <div class="course-foot"><span class="field-note">📍 桃園復興區部落</span></div>
+          </div>
+        </article>
+        <article class="course" data-issue="原鄉與偏鄉">
+          <div class="course-cover cv-clay"><span>桃園・復興區</span><span class="req">1 年級</span></div>
+          <div class="course-body">
+            <div class="tags"><span class="tag tag-issue">原鄉與偏鄉</span><span class="tag tag-time">週二 5-6 節・2 學分</span></div>
+            <h3>偏鄉照護與方案設計</h3>
+            <p class="meta"><b>施聖文 老師</b>｜一般通識組</p>
+            <p class="desc">連結原鄉體驗工作坊，至復興區部落進行場域學習並設計偏鄉照護方案。</p>
+            <div class="course-foot"><span class="field-note">📍 桃園復興區部落</span></div>
+          </div>
+        </article>
+        <article class="course" data-issue="公衛與營養">
+          <div class="course-cover cv-teal"><span>新竹・尖石鄉</span><span class="req">3 年級</span></div>
+          <div class="course-body">
+            <div class="tags"><span class="tag tag-issue">公衛與營養</span><span class="tag tag-time">週三 1-2 節・2 學分</span></div>
+            <h3>營養與老化</h3>
+            <p class="meta"><b>趙振瑞、謝明哲 老師</b>｜保健營養學系</p>
+            <p class="desc">前往新竹尖石鄉，為部落長者進行營養評估與食品安全衛教。</p>
+            <div class="course-foot"><span class="field-note">📍 新竹尖石鄉</span></div>
+          </div>
+        </article>
+        <article class="course" data-issue="公衛與營養">
+          <div class="course-cover cv-teal"><span>尖石鄉・信義區</span><span class="req">3 年級</span></div>
+          <div class="course-body">
+            <div class="tags"><span class="tag tag-issue">公衛與營養</span><span class="tag tag-time">週四 1-2 節・2 學分</span></div>
+            <h3>食品安全與環境永續</h3>
+            <p class="meta"><b>李偉如 老師</b>｜食品安全學系</p>
+            <p class="desc">於新竹尖石鄉與信義區樂齡中心推動營養評估與食安衛教，連結環境永續。</p>
+            <div class="course-foot"><span class="field-note">📍 新竹尖石鄉、信義區樂齡中心</span></div>
+          </div>
+        </article>
+        <article class="course" data-issue="原鄉與偏鄉">
+          <div class="course-cover cv-clay"><span>澎湖・七美鄉</span><span class="req">1 年級</span></div>
+          <div class="course-body">
+            <div class="tags"><span class="tag tag-issue">原鄉與偏鄉</span><span class="tag tag-time">2 學分</span></div>
+            <h3>偏鄉離島社會處方箋</h3>
+            <p class="meta"><b>李佳蓉 老師</b>｜跨領域學院學士班</p>
+            <p class="desc">前進澎湖七美鄉，以社會處方箋概念回應離島社區的健康與連結需求。</p>
+            <div class="course-foot"><span class="field-note">📍 澎湖七美鄉</span></div>
+          </div>
+        </article>
+        <article class="course" data-issue="社會創新與服務">
+          <div class="course-cover cv-gold"><span>花蓮・光復鄉</span><span class="req">1 年級</span></div>
+          <div class="course-body">
+            <div class="tags"><span class="tag tag-issue">社會創新與服務</span><span class="tag tag-time">週五 7-8 節・2 學分</span></div>
+            <h3>社會企業實務</h3>
+            <p class="meta"><b>蔡文宜 老師</b>｜跨領域學院學士班</p>
+            <p class="desc">走進花蓮光復鄉，以社會企業模式與部落共創地方創生與永續生計方案。</p>
+            <div class="course-foot"><span class="field-note">📍 花蓮光復鄉</span></div>
+          </div>
+        </article>
+        <article class="course" data-issue="高齡與長照">
+          <div class="course-cover cv-green"><span>台北・四區服務中心</span><span class="req">3 年級</span></div>
+          <div class="course-body">
+            <div class="tags"><span class="tag tag-issue">高齡與長照</span><span class="tag tag-time">週二、三 5-6 節・2 學分</span></div>
+            <h3>高齡者社區照護</h3>
+            <p class="meta"><b>邱惠鈴 老師</b>｜高齡健康暨長期照護學系</p>
+            <p class="desc">深入四個行政區的老人服務中心，實作高齡者社區照護服務方案。</p>
+            <div class="course-foot"><span class="field-note">📍 信義、大安、南港、中正老人服務中心</span></div>
+          </div>
+        </article>
+        <article class="course" data-issue="高齡與長照">
+          <div class="course-cover cv-green"><span>台北・信義區</span><span class="req">3 年級</span></div>
+          <div class="course-body">
+            <div class="tags"><span class="tag tag-issue">高齡與長照</span><span class="tag tag-time">週四 5-7 節・3 學分</span></div>
+            <h3>高齡者智慧住宅與復能</h3>
+            <p class="meta"><b>林立峯 老師</b>｜高齡健康暨長期照護學系</p>
+            <p class="desc">訪視關懷信義區獨居長者，並製作虛擬實境（VR）場景與衛教內容，回應在地復能需求。</p>
+            <div class="course-foot"><span class="field-note">📍 信義區獨居長者訪視、VR 衛教製作</span></div>
+          </div>
+        </article>
+        <article class="course" data-issue="高齡與長照">
+          <div class="course-cover cv-green"><span>安寧機構</span><span class="req">3 年級</span></div>
+          <div class="course-body">
+            <div class="tags"><span class="tag tag-issue">高齡與長照</span><span class="tag tag-time">週五 5-6 節・2 學分</span></div>
+            <h3>安寧療護</h3>
+            <p class="meta"><b>劉芳、郭樓晴 老師</b>｜高齡健康暨長期照護學系</p>
+            <p class="desc">至安寧機構進行探究與關懷，學習生命末期照護的專業與溫度。</p>
+            <div class="course-foot"><span class="field-note">📍 安寧療護機構</span></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="section" id="fields">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-tag">實踐場域</div>
+      <div class="sec-title">
+        <h2>課程連結的在地場域</h2>
+        <p>從都會社區到部落與離島，USR 課程的足跡遍及六個縣市。</p>
+      </div>
+    </div>
+    <div class="field-grid">
+      <a class="field-card" href="#courses">
+        <div class="pin">🏙</div>
+        <h3>台北都會社區</h3>
+        <div class="loc">信義・大安・南港・中正</div>
+        <p>與老人服務中心、樂齡中心及社區據點合作，投入獨居長者訪視、社區照護與口腔衛教。</p>
+        <div class="count">高齡健康服務・高齡者社區照護・社區牙醫學 等</div>
+      </a>
+      <a class="field-card" href="#courses">
+        <div class="pin">🏘</div>
+        <h3>雙北社區服務網絡</h3>
+        <div class="loc">健康服務中心・社會住宅・日照中心</div>
+        <p>結合智慧健康科技與服務學習，為社區長者與幼兒設計數位健康服務。</p>
+        <div class="count">基礎服務學習・聽孩子的微聲（信望愛教會）</div>
+      </a>
+      <a class="field-card" href="#courses">
+        <div class="pin">⛰</div>
+        <h3>桃園復興區原鄉部落</h3>
+        <div class="loc">桃園市復興區・羅浮</div>
+        <p>從原鄉文化體驗、生態保育到兒少關懷，和部落一起設計偏鄉照護方案。</p>
+        <div class="count">原鄉體驗工作坊・偏鄉照護與方案設計・聽孩子的微聲</div>
+      </a>
+      <a class="field-card" href="#courses">
+        <div class="pin">🌄</div>
+        <h3>新竹尖石鄉</h3>
+        <div class="loc">新竹縣尖石鄉</div>
+        <p>保健營養與食品安全團隊定期進入部落，為長者進行營養評估與食安衛教。</p>
+        <div class="count">營養與老化・食品安全與環境永續</div>
+      </a>
+      <a class="field-card" href="#courses">
+        <div class="pin">🌊</div>
+        <h3>澎湖七美鄉</h3>
+        <div class="loc">澎湖縣七美鄉</div>
+        <p>以「社會處方箋」回應離島高齡化與醫療可近性議題，建立跨海的健康連結。</p>
+        <div class="count">偏鄉離島社會處方箋</div>
+      </a>
+      <a class="field-card" href="#courses">
+        <div class="pin">🌾</div>
+        <h3>花蓮光復・磯崎</h3>
+        <div class="loc">花蓮縣光復鄉・磯崎部落</div>
+        <p>震災與堰塞湖災害後的復原現場。課程結合社會企業與社區處方箋，陪伴部落走向永續生計。</p>
+        <div class="count">社會企業實務（含兩天一夜移地教學）</div>
+      </a>
+    </div>
+  </div>
+</section>
+<section class="section" id="stories">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-tag">場域行動</div>
+      <div class="sec-title">
+        <h2>課程正在做的事</h2>
+        <p>這些不是模擬演練——每一項行動都真實發生在場域裡。</p>
+      </div>
+    </div>
+    <div class="story-grid">
+      <div class="story-main">
+        <p class="q">「走進災後的光復與磯崎，我們學的不只是社會企業——是怎麼和一個地方站在一起。」</p>
+        <p class="by">社會企業實務｜花蓮光復・磯崎 兩天一夜移地教學</p>
+      </div>
+      <div class="story-side">
+        <div class="story-card">
+          <h3>獨居長者的定期訪視</h3>
+          <p>高齡健康服務課程學生分組走進大安與信義區，長期陪伴獨居長者，在一次次探訪中累積關懷與專業。</p>
+        </div>
+        <div class="story-card">
+          <h3>數位健康走進社區</h3>
+          <p>生醫工程學生把穿戴式感測與數位健康工具帶進日照中心與社區據點，讓科技成為長者與幼兒的日常照顧幫手。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<footer id="contact">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h4>USR 實踐課程平台</h4>
+        <p>臺北醫學大學 永續發展處<br>tmusdgs@gmail.com<br>(02) 2736-1661 分機 21386</p>
+      </div>
+      <div>
+        <h4>快速連結</h4>
+        <a href="#courses">學期課程</a>
+        <a href="#fields">實踐場域</a>
+        <a href="#stories">場域行動</a>
+      </div>
+      <div>
+        <h4>負責單位</h4>
+        <p>本平台由臺北醫學大學<br>永續發展處建置與維護</p>
+      </div>
+    </div>
+    <div class="foot-base">
+      <span>© 2026 臺北醫學大學永續發展處・本頁為課程資訊公開平台</span>
+      <span>把健康專業，帶進地方日常</span>
+    </div>
+  </div>
+</footer>
+<script>
+function switchSem(id){
+  document.querySelectorAll('.sem-panel').forEach(function(p){p.classList.remove('show')});
+  document.querySelectorAll('.sem-tab').forEach(function(t){t.classList.remove('active');t.setAttribute('aria-selected','false')});
+  document.getElementById('panel-'+id).classList.add('show');
+  var tab=document.getElementById('tab-'+id);
+  tab.classList.add('active');
+  tab.setAttribute('aria-selected','true');
+}
+document.querySelectorAll('.filters').forEach(function(bar){
+  var panel=document.getElementById(bar.getAttribute('data-panel'));
+  bar.querySelectorAll('.f-chip').forEach(function(chip){
+    chip.addEventListener('click',function(){
+      bar.querySelectorAll('.f-chip').forEach(function(c){c.classList.remove('on')});
+      chip.classList.add('on');
+      var f=chip.getAttribute('data-f');
+      panel.querySelectorAll('.course').forEach(function(card){
+        card.classList.toggle('hide', f!=='all' && card.getAttribute('data-issue')!==f);
+      });
+    });
+  });
+});
+document.querySelectorAll('#navLinks a').forEach(function(a){
+  a.addEventListener('click',function(){document.getElementById('navLinks').classList.remove('open')});
+});
+</script>
+</body>
+</html>
